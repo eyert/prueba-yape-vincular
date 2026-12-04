@@ -1,0 +1,54 @@
+YAPE NOTIFICADOR (app Android)
+==============================
+Lee SOLO las notificaciones de Yape (cobros recibidos) y las envía a ntfy.sh con tu código
+de enlace. Tu página en InfinityFree escucha ese mismo código y muestra el aviso morado.
+
+  Yape (notificación) -> esta app -> ntfy.sh/TU_CODIGO -> tu página web
+
+----------------------------------------------------------------------
+A) OBTENER EL APK (se compila gratis en la nube, sin instalar nada)
+----------------------------------------------------------------------
+1. Crea una cuenta en github.com y pulsa "New repository" (puede ser Privado).
+   Nombre: YapeNotificador.
+2. Entra al repositorio -> "uploading an existing file" y arrastra TODO el contenido de
+   esta carpeta (app, .github, build.gradle, settings.gradle, gradle.properties).
+   IMPORTANTE: debe subirse la carpeta .github (empieza con punto).
+   Si no se subió: "Add file" -> "Create new file", nombre
+       .github/workflows/apk.yml
+   y pega el contenido de ese archivo.
+3. Pestaña "Actions": el flujo "Compilar APK" corre solo (3 a 6 minutos).
+   Si no, elige "Compilar APK" -> "Run workflow".
+4. Abre la ejecución terminada (check verde) -> abajo, "Artifacts" -> descarga
+   "YapeNotificador-apk" (zip). Dentro está app-debug.apk.
+5. Pásalo al celular e instálalo (Android pedirá permitir "instalar apps desconocidas").
+   Play Protect puede mostrar un aviso porque no viene de la tienda: es normal.
+
+Alternativa con Android Studio: File > Open (esta carpeta) > Build > Build APK(s).
+
+----------------------------------------------------------------------
+B) CONFIGURAR LA APP (una sola vez)
+----------------------------------------------------------------------
+1. Abre "Yape Notificador". Escribe tu código de enlace (el mismo que pones en el botón
+   "Yape" de la página web) y pulsa "Guardar código".
+2. Botón 1 (Android 13 o más): en la pantalla que se abre, pulsa los 3 puntos arriba a la
+   derecha -> "Permitir ajustes restringidos". Sin esto, Android bloquea el paso siguiente
+   en apps instaladas fuera de la tienda.
+3. Botón 2: activa "Yape Notificador" en el acceso a notificaciones.
+4. Botón 3: pon la app "Sin restricciones" de batería. En Xiaomi, Huawei, Oppo, Vivo o
+   Samsung activa también el "inicio automático" / "no suspender" para esta app.
+5. Botón 4: "Enviar mensaje de prueba". Con la página abierta y enlazada debe aparecer el
+   aviso "Prueba Notificador yapeó S/ 1.00".
+
+Arriba de la app dice "Listo: escuchando las notificaciones de Yape" cuando todo está bien.
+"Actividad reciente" muestra lo que detecta y envía.
+
+----------------------------------------------------------------------
+Qué hace y qué no
+----------------------------------------------------------------------
+- Solo mira notificaciones de apps cuyo nombre de paquete contenga "yape", y solo las que
+  traen un monto "S/". Ignora las de pagos que hiciste tú (Yapeaste / Enviaste / Pagaste).
+- No lee ninguna otra app, no pide SMS ni contactos y solo usa Internet para enviar a ntfy.sh.
+- Si no hay internet reintenta 3 veces (a los 3 y 8 segundos).
+- El código se guarda solo en tu celular (no está en el proyecto ni en GitHub).
+- Una notificación no es prueba de pago: confirma el dinero en tu app de Yape.
+- Si Yape cambia el texto de sus avisos y la web muestra "Alguien", pásame un ejemplo real.
